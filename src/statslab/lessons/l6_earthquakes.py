@@ -6,6 +6,8 @@
 2. Time between big quakes: is it exponential (quakes arrive at random) or clustered? Compare
    exponential, gamma and Weibull fits by likelihood and AIC; profile CI for the Weibull shape.
 3. Monthly counts: Poisson vs negative binomial, and what overdispersion does to a rate's CI.
+4. Declustering: remove aftershocks with Gardner-Knopoff windows and re-test 2 and 3. If clustering is all
+   aftershocks, the remaining mainshocks should look like random (Poisson) arrivals.
 """
 import urllib.request
 
@@ -126,7 +128,8 @@ def fit_waiting_times(gaps):
     return fits
 
 
-def waiting_time_study(df, threshold=6.5):
+def waiting_time_study(df, threshold=6.5, figure_name="l6_waiting_times",
+                       title="Short gaps are too common for purely random arrivals"):
     t = df.time[df.mag >= threshold]
     gaps = t.diff().dt.total_seconds().dropna().values / 86400
     gaps = gaps[gaps > 0]
@@ -140,12 +143,12 @@ def waiting_time_study(df, threshold=6.5):
     p = fits["weibull"]["params"]
     ax.plot(x, stats.weibull_min.pdf(x, p["shape"], scale=p["scale_days"]), label=f"Weibull, shape {p['shape']:.2f}")
     ax.set(yscale="log", xlabel="days between M6.5+ quakes", ylabel="density (log scale)",
-           title="Short gaps are too common for purely random arrivals")
+           title=title)
     ax.legend()
     return {"threshold": threshold, "n_gaps": int(len(gaps)), "mean_gap_days": float(gaps.mean()),
             "share_of_gaps_under_1_day": float((gaps < 1).mean()),
             "exponential_P(gap<1 day)": float(1 - np.exp(-1 / gaps.mean())),
-            "fits": fits, "figure": save(fig, "l6_waiting_times")}
+            "fits": fits, "figure": save(fig, figure_name)}
 
 
 # ---- 3. monthly counts ------------------------------------------------------------------
@@ -169,8 +172,60 @@ def count_study(df, threshold=6.0):
             "ci_width_ratio_nb/poisson": float(nb_se / np.sqrt(lam / n))}
 
 
+# ---- 4. declustering ---------------------------------------------------------------------
+def gk_windows(m):
+    """Gardner & Knopoff (1974) aftershock windows: days and km, growing with the mainshock's magnitude."""
+    m = np.asarray(m, float)
+    days = np.where(m >= 6.5, 10 ** (0.032 * m + 2.7389), 10 ** (0.5409 * m - 0.547))
+    km = 10 ** (0.1238 * m + 0.983)
+    return days, km
+
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    dphi, dlmb = p2 - p1, np.radians(lon2 - lon1)
+    a = np.sin(dphi / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dlmb / 2) ** 2
+    return 2 * 6371.0 * np.arcsin(np.sqrt(a))
+
+
+def decluster(df):
+    """Mainshock mask. Largest first: each unclaimed event claims the smaller later events inside its window.
+
+    Only aftershocks (later events) are removed, as in the original method. The catalog starts at M5, so
+    smaller aftershocks were never in it; this removes clustering among M5+ events only.
+    """
+    t = (df.time - df.time.min()).dt.total_seconds().values / 86400
+    lat, lon, mag = df.latitude.values, df.longitude.values, df.mag.values
+    days, km = gk_windows(mag)
+    claimed = np.zeros(len(df), bool)
+    for i in np.argsort(-mag, kind="stable"):
+        if claimed[i]:
+            continue
+        lo, hi = np.searchsorted(t, t[i], side="right"), np.searchsorted(t, t[i] + days[i], side="right")
+        if hi <= lo:
+            continue
+        j = np.arange(lo, hi)
+        j = j[(mag[j] <= mag[i]) & ~claimed[j]]
+        claimed[j[haversine_km(lat[i], lon[i], lat[j], lon[j]) <= km[i]]] = True
+    return ~claimed
+
+
+def declustered_study(df):
+    keep = decluster(df)
+    main = df[keep].reset_index(drop=True)
+    wt = waiting_time_study(main, figure_name="l6_waiting_times_declustered",
+                            title="After removing aftershocks: closer to random, but short gaps still too common")
+    ct = count_study(main)
+    w = wt["fits"]["weibull"]
+    return {"events_kept": int(keep.sum()), "share_removed_as_aftershocks": float(1 - keep.mean()),
+            "m65_kept": int((main.mag >= 6.5).sum()), "m65_all": int((df.mag >= 6.5).sum()),
+            "waiting_times": wt, "monthly_counts": ct,
+            "weibull_shape_ci_includes_1": bool(w["shape_profile_ci"][0] <= 1 <= w["shape_profile_ci"][1])}
+
+
 def run():
     df = load()
     return {"events": int(len(df)), "share_moment_magnitude": float(df.moment_mag.mean()),
             "b_value": magnitude_study(df), "m8_forecast": m8_forecast(df), "gr_figure": gr_figure(df),
-            "waiting_times": waiting_time_study(df), "monthly_counts": count_study(df)}
+            "waiting_times": waiting_time_study(df), "monthly_counts": count_study(df),
+            "declustered": declustered_study(df)}

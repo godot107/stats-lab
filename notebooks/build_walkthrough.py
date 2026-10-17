@@ -166,13 +166,53 @@ the value for random arrivals."""),
 again from clustering. The negative binomial fits far better, and its interval for the monthly rate is
 1.55× wider. The Poisson interval was falsely precise."""),
     code("R['earthquakes']['monthly_counts']"),
+    md("""**Removing aftershocks (declustering).** Gardner and Knopoff's windows let each quake claim the smaller ones that
+follow it within a magnitude-dependent time and distance. Half the M5+ events go. What's left is much closer to
+random arrivals, but not all the way: the Weibull shape is still below 1 and monthly counts still vary 1.45× more
+than Poisson. The windows were tuned for California, and this catalog only goes down to M5."""),
+    code("""dc = R['earthquakes']['declustered']
+fig('l6_waiting_times_declustered')
+{k: dc[k] for k in ('events_kept', 'share_removed_as_aftershocks', 'weibull_shape_ci_includes_1')}, dc['waiting_times']['fits']['weibull']['shape_profile_ci'], dc['monthly_counts']['dispersion_index_var/mean']"""),
+
+    # ---- lesson 7
+    md("""## 7. An interval for a ratio: vaccine efficacy and the delta method
+
+Efficacy = 1 − (risk in vaccinated ÷ risk in unvaccinated). The *delta method* turns the uncertainty in each risk into
+uncertainty in the ratio, using a straight-line approximation. On the raw scale that approximation is poor when the
+treated arm has only a few cases. On the log scale it works. Coverage is again computed exactly."""),
+    code("fig('l7_efficacy_coverage')"),
+    md("""With 95% efficacy, the raw-scale interval misses on the "too good" side 7.3% of the time and on the other side 0.5%:
+it systematically **overstates efficacy**. The log-scale and conditional-exact intervals miss about evenly."""),
+    code("""pd.DataFrame(R['ratio']['scenarios']['vaccine_95pct_efficacy']).T.drop(columns='P(zero treated events)').round(3)"""),
+    md("""On the Pfizer/BioNTech trial numbers Facure quotes (8 vs 162 cases, about 18,200 per arm; reported 95% efficacy,
+interval 90.3–97.6%), the log-scale interval reproduces the reported one. The raw-scale interval pushes the top end up."""),
+    code("R['ratio']['facure_pfizer_example']"),
+
+    # ---- lesson 8
+    md("""## 8. Bayesian credible intervals vs confidence intervals
+
+A **confidence** interval promises that the *procedure* catches the fixed truth 95% of the time. A **credible**
+interval says: given the prior and this data, there's a 95% probability the value is inside. We judge both by both
+standards.
+
+As a confidence procedure, the "uninformative" Jeffreys prior performs as well as Wilson. A prior centred on 5%
+("past campaigns ran about 5%") is excellent when that's true, and collapses when it isn't."""),
+    code("fig('l8_frequentist_coverage')"),
+    code("""pd.DataFrame({p: {m: v['coverage'] for m, v in row.items()} for p, row in R['bayes']['informative_prior_fixed_p'].items()}).round(3)"""),
+    md("""Judged the Bayesian way (rates drawn from that same prior), the informative interval keeps its 95% and is the
+narrowest of all. The yardstick decides the verdict. And only the Bayesian reading lets you say things like
+"84% probability the rate is below 5%" about 1 conversion in 50 visits."""),
+    code("""pd.DataFrame(R['bayes']['bayesian_coverage_under_informative_prior']).T.round(3), R['bayes']['one_dataset']"""),
+
     md("""## Takeaways
 
 1. A density is not a probability; areas are.
 2. "95%" describes the method's long-run hit rate, not any one interval.
 3. Check coverage before trusting an interval: Wald for proportions and the bootstrap at small n both fall short.
 4. Maximum likelihood is the general recipe for fitting; profile-likelihood intervals respect its shape.
-5. Intervals measure sampling noise only. Model choices (thresholds, independence, distribution) can matter far more."""),
+5. Intervals measure sampling noise only. Model choices (thresholds, independence, distribution) can matter far more.
+6. For a ratio, build the interval on the log scale; the raw-scale delta method overstates large effects.
+7. A credible interval is only as good as its prior: with a vague prior it behaves like a good confidence interval."""),
 ]
 
 nb = nbf.v4.new_notebook(cells=cells)

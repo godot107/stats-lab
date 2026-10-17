@@ -12,6 +12,8 @@ LESSONS = {
     "mle": "l4_mle",
     "mle_uncertainty": "l5_mle_uncertainty",
     "earthquakes": "l6_earthquakes",
+    "ratio": "l7_ratio",
+    "bayes": "l8_bayes",
 }
 
 

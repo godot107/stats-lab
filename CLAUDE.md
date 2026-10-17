@@ -23,7 +23,7 @@ PYTHONPATH=src python notebooks/build_walkthrough.py && PYTHONPATH=$PWD/src jupy
 - `src/statslab/__main__.py`: lesson registry (`LESSONS`), writes `reports/results/<lesson>.json`.
 - `notebooks/build_walkthrough.py`: live mini-demos + reads the full results JSON/figures (run lessons first).
 
-## Lessons (all done; README has the results, blog.md the story)
+## Lessons (all 8 done; README has the results, blog.md the story)
 
 1. **Distributions**: PMF vs PDF, why density can exceed 1, probability = area, CDF and quantiles, matching shape to data.
 2. **Interpreting CIs**: 100 simulated studies, about 95 cover; the common misreadings; width vs n and level.
@@ -31,7 +31,14 @@ PYTHONPATH=src python notebooks/build_walkthrough.py && PYTHONPATH=$PWD/src jupy
 4. **Maximum likelihood**: likelihood surface, closed forms, numerical fit, bias of sigma^2 (n vs n-1), invariance.
 5. **Uncertainty around an MLE**: Fisher information / Wald SE vs profile likelihood vs bootstrap, with coverage. Ties 3 and 4 together.
 6. **Capstone (earthquakes)**: USGS M5+ 2005-2024 (data/usgs, 4 five-year chunks under the 20k API cap). Aki-Utsu b-value
-   with Wald/profile/bootstrap CIs, M8 forecast, inter-event times (exp vs gamma vs Weibull, AIC), monthly counts (Poisson vs NB).
+   with Wald/profile/bootstrap CIs, M8 forecast, inter-event times (exp vs gamma vs Weibull, AIC), monthly counts (Poisson vs NB),
+   and Gardner-Knopoff declustering (aftershocks only, largest first; removes 50% of M5+; residual clustering remains:
+   Weibull 0.81-0.91, dispersion 1.45).
+7. **Ratio / delta method** (`ratio`): vaccine efficacy, exact coverage over (k_t, k_c). Raw-scale delta 92.2% with
+   7.3% / 0.5% lopsided misses at 95% efficacy; log scale 96.0%; conditional exact 96.8%; Pfizer 8/162 -> log 90.0-97.6.
+8. **Bayes vs confidence** (`bayes`): Jeffreys/flat/informative Beta(2,38) priors scored by exact frequentist coverage
+   and by coverage with p drawn from the prior. Jeffreys 95.1% avg; informative 71% avg over p 0.5-30%, 55.6% at p=0.2,
+   95.5% (narrowest) under its own prior.
 
 ## Key decisions
 

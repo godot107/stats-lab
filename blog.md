@@ -97,6 +97,28 @@ random arrivals: aftershocks cluster. Monthly counts were 3.2 times more variabl
 (Poisson) model allows. Using the better-fitting model makes the interval on the monthly rate 55% wider.
 The simpler model wasn't just wrong; it was **falsely precise**.
 
+**Is it all aftershocks?** A standard recipe (Gardner and Knopoff's windows) removes every smaller quake that
+follows a bigger one closely in time and space. Half the catalog goes. What's left is much closer to random
+arrivals, but not all the way: the textbook recipe doesn't remove all the clustering in a worldwide catalog.
+
+## 6. Error bars on a ratio: how good is the vaccine?
+
+Vaccine efficacy compares two risks: 1 − (risk if vaccinated ÷ risk if not). The common shortcut for a ratio's
+error bars, the *delta method*, uses a straight-line approximation. With a highly effective vaccine the vaccinated
+group has only a handful of cases, and the approximation breaks in a telling way. Computed exactly, the shortcut
+covered 92% instead of 95%. Its misses were lopsided: 7.3% of the time the whole interval claimed *more* efficacy
+than the truth, and only 0.5% of the time less. The same formula on the log scale fixes it. On the real
+Pfizer/BioNTech trial counts (8 vs 162 cases), the log-scale interval reproduces the published 90-97.6%.
+
+## 7. Bayesian intervals: a different promise
+
+A Bayesian *credible* interval makes the promise most people wrongly read into a confidence interval: "given what
+we knew before and this data, there's a 95% probability the value is in here". It depends on the prior. With a
+vague prior it behaves like a good confidence interval (95.1% coverage). With a confident prior centred on 5%, it's
+excellent when the truth is near 5%, and catches a true 20% rate only 56% of the time. Averaged over the rates that
+prior expects, it keeps its promise and is the narrowest interval of all. Which verdict is right depends on whether
+you trust the prior.
+
 ## What I'd tell a colleague
 
 1. "95%" is the long-run hit rate of the method. Check that it's true for your situation.
@@ -104,3 +126,5 @@ The simpler model wasn't just wrong; it was **falsely precise**.
 3. The bootstrap is not magic with small or skewed samples.
 4. Maximum likelihood is the right default for fitting; profile-likelihood intervals respect its shape.
 5. Error bars cover sampling noise only. Model and data choices can move the answer far more.
+6. For ratios like efficacy, build the interval on the log scale.
+7. A Bayesian interval is as good as its prior, no better.

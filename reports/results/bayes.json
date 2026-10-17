@@ -1,0 +1,120 @@
+{
+  "frequentist_coverage_n50": {
+    "wilson_(confidence)": {
+      "mean_coverage_p_0.5%-30%": 0.9527000915855631,
+      "min_coverage": 0.9105646869039692,
+      "p_at_min": 0.01
+    },
+    "clopper_pearson_(confidence)": {
+      "mean_coverage_p_0.5%-30%": 0.9722345872258865,
+      "min_coverage": 0.9526866720766647,
+      "p_at_min": 0.195
+    },
+    "credible_jeffreys": {
+      "mean_coverage_p_0.5%-30%": 0.9510348386851782,
+      "min_coverage": 0.8852788517335096,
+      "p_at_min": 0.05
+    },
+    "credible_flat": {
+      "mean_coverage_p_0.5%-30%": 0.9516524456604089,
+      "min_coverage": 0.9105646869039692,
+      "p_at_min": 0.01
+    },
+    "credible_informative_5pct": {
+      "mean_coverage_p_0.5%-30%": 0.7109106506892059,
+      "min_coverage": 0.26231789622624024,
+      "p_at_min": 0.29
+    },
+    "figure": "reports/figures/l8_frequentist_coverage.png"
+  },
+  "informative_prior_fixed_p": {
+    "0.05": {
+      "wilson_(confidence)": {
+        "coverage": 0.9622238270102229,
+        "expected_width": 0.12897038047491038
+      },
+      "credible_jeffreys": {
+        "coverage": 0.8852788517335096,
+        "expected_width": 0.1191918900221895
+      },
+      "credible_informative_5pct": {
+        "coverage": 0.9968116567777026,
+        "expected_width": 0.08664804369650207
+      }
+    },
+    "0.1": {
+      "wilson_(confidence)": {
+        "coverage": 0.9703082890880887,
+        "expected_width": 0.16649650313471204
+      },
+      "credible_jeffreys": {
+        "coverage": 0.9416762046029771,
+        "expected_width": 0.1617981219190427
+      },
+      "credible_informative_5pct": {
+        "coverage": 0.887986123350984,
+        "expected_width": 0.10721723969640723
+      }
+    },
+    "0.2": {
+      "wilson_(confidence)": {
+        "coverage": 0.9507005621577439,
+        "expected_width": 0.21492430634598164
+      },
+      "credible_jeffreys": {
+        "coverage": 0.9507005621577439,
+        "expected_width": 0.2147614419441854
+      },
+      "credible_informative_5pct": {
+        "coverage": 0.55625132860412,
+        "expected_width": 0.137392308593432
+      }
+    }
+  },
+  "bayesian_coverage_under_informative_prior": {
+    "wilson_(confidence)": {
+      "coverage_with_p_drawn_from_prior": 0.9549,
+      "mean_width": 0.12543089474287877
+    },
+    "clopper_pearson_(confidence)": {
+      "coverage_with_p_drawn_from_prior": 0.98235,
+      "mean_width": 0.13366265609670663
+    },
+    "credible_jeffreys": {
+      "coverage_with_p_drawn_from_prior": 0.957,
+      "mean_width": 0.11437761082871473
+    },
+    "credible_flat": {
+      "coverage_with_p_drawn_from_prior": 0.9483,
+      "mean_width": 0.1243096692374368
+    },
+    "credible_informative_5pct": {
+      "coverage_with_p_drawn_from_prior": 0.955,
+      "mean_width": 0.08565567954918858
+    }
+  },
+  "one_dataset": {
+    "wilson_(confidence)": [
+      0.003539259271646236,
+      0.10495443589637815
+    ],
+    "clopper_pearson_(confidence)": [
+      0.0005062279830408294,
+      0.1064695457114999
+    ],
+    "credible_jeffreys": [
+      0.002166494175293635,
+      0.08968035105696404
+    ],
+    "credible_flat": [
+      0.004784992694707295,
+      0.10447489639551714
+    ],
+    "credible_informative_5pct": [
+      0.007006056833671057,
+      0.07882812431832606
+    ],
+    "P(p < 5% | data), Jeffreys prior": 0.8356242326438773,
+    "P(p < 5% | data), informative prior": 0.8279231357712651
+  }
+}

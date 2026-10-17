@@ -1,0 +1,116 @@
+{
+  "scenarios": {
+    "vaccine_95pct_efficacy": {
+      "delta_raw_scale": {
+        "coverage": 0.9218582856978426,
+        "miss_low_(efficacy_overstated)": 0.0726684373615569,
+        "miss_high_(efficacy_understated)": 0.005473276940600445,
+        "expected_width": 0.07035710062351617,
+        "P(zero treated events)": 0.0003349261739163851
+      },
+      "delta_log_scale": {
+        "coverage": 0.9604035592875851,
+        "miss_low_(efficacy_overstated)": 0.007891917269360988,
+        "miss_high_(efficacy_understated)": 0.031704523443053884,
+        "expected_width": 0.07689939208122205,
+        "P(zero treated events)": 0.0003349261739163851
+      },
+      "conditional_exact": {
+        "coverage": 0.9681152176775393,
+        "miss_low_(efficacy_overstated)": 0.0141136446149569,
+        "miss_high_(efficacy_understated)": 0.017771137707503996,
+        "expected_width": 0.0792237951724859,
+        "P(zero treated events)": 0.0003349261739163851
+      },
+      "bootstrap_percentile_coverage_(simulated)": 0.931
+    },
+    "vaccine_70pct_efficacy": {
+      "delta_raw_scale": {
+        "coverage": 0.9458490609924598,
+        "miss_low_(efficacy_overstated)": 0.04279808670064227,
+        "miss_high_(efficacy_understated)": 0.011352852306898016,
+        "expected_width": 0.19435888444192215,
+        "P(zero treated events)": 1.3452698523779734e-21
+      },
+      "delta_log_scale": {
+        "coverage": 0.9506589770457745,
+        "miss_low_(efficacy_overstated)": 0.022258294832042985,
+        "miss_high_(efficacy_understated)": 0.02708272812218277,
+        "expected_width": 0.19776643071220013,
+        "P(zero treated events)": 1.3452698523779734e-21
+      },
+      "conditional_exact": {
+        "coverage": 0.9589392416852106,
+        "miss_low_(efficacy_overstated)": 0.02045461042645175,
+        "miss_high_(efficacy_understated)": 0.020606147888337856,
+        "expected_width": 0.20526100450824328,
+        "P(zero treated events)": 1.3452698523779734e-21
+      },
+      "bootstrap_percentile_coverage_(simulated)": 0.9485
+    },
+    "small_trial_RR_0.5": {
+      "delta_raw_scale": {
+        "coverage": 0.9318743554023481,
+        "miss_low_(efficacy_overstated)": 0.06709637901869105,
+        "miss_high_(efficacy_understated)": 0.001029265578961161,
+        "expected_width": 0.7018318579565573,
+        "P(zero treated events)": 3.17912679341693e-06
+      },
+      "delta_log_scale": {
+        "coverage": 0.9551999671447556,
+        "miss_low_(efficacy_overstated)": 0.0182345179253469,
+        "miss_high_(efficacy_understated)": 0.026565514929897605,
+        "expected_width": 0.758183138151535,
+        "P(zero treated events)": 3.17912679341693e-06
+      },
+      "conditional_exact": {
+        "coverage": 0.9700716240887524,
+        "miss_low_(efficacy_overstated)": 0.014154789144413647,
+        "miss_high_(efficacy_understated)": 0.015773586766834137,
+        "expected_width": 0.8388479100130449,
+        "P(zero treated events)": 3.17912679341693e-06
+      },
+      "bootstrap_percentile_coverage_(simulated)": 0.954
+    },
+    "large_trial_RR_0.8": {
+      "delta_raw_scale": {
+        "coverage": 0.9490157256666693,
+        "miss_low_(efficacy_overstated)": 0.035539292249453854,
+        "miss_high_(efficacy_understated)": 0.015444982083876936,
+        "expected_width": 0.29236165190579355,
+        "P(zero treated events)": 2.270728432051584e-89
+      },
+      "delta_log_scale": {
+        "coverage": 0.9504756499505409,
+        "miss_low_(efficacy_overstated)": 0.024421764221801947,
+        "miss_high_(efficacy_understated)": 0.02510258582765714,
+        "expected_width": 0.2939818805914214,
+        "P(zero treated events)": 2.270728432051584e-89
+      },
+      "conditional_exact": {
+        "coverage": 0.9598738133186513,
+        "miss_low_(efficacy_overstated)": 0.020103748529699893,
+        "miss_high_(efficacy_understated)": 0.02002243815164883,
+        "expected_width": 0.3080916843094558,
+        "P(zero treated events)": 2.270728432051584e-89
+      },
+      "bootstrap_percentile_coverage_(simulated)": 0.953
+    }
+  },
+  "facure_pfizer_example": {
+    "efficacy": 0.9506172839506173,
+    "delta_raw_scale": [
+      0.915577369922118,
+      0.9856571979791166
+    ],
+    "delta_log_scale": [
+      0.8996003476595915,
+      0.9757105469235529
+    ],
+    "conditional_exact": [
+      0.9003537032730964,
+      0.9790368407880121
+    ]
+  },
+  "figure": "reports/figures/l7_efficacy_coverage.png"
+}

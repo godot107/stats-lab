@@ -220,5 +220,85 @@
       ]
     },
     "ci_width_ratio_nb/poisson": 1.553121635983823
+  },
+  "declustered": {
+    "events_kept": 18615,
+    "share_removed_as_aftershocks": 0.49886932644160875,
+    "m65_kept": 750,
+    "m65_all": 920,
+    "waiting_times": {
+      "threshold": 6.5,
+      "n_gaps": 749,
+      "mean_gap_days": 9.74668250377046,
+      "share_of_gaps_under_1_day": 0.13351134846461948,
+      "exponential_P(gap<1 day)": 0.09751121233856441,
+      "fits": {
+        "exponential": {
+          "params": {
+            "rate_per_day": 0.10259793224562133
+          },
+          "nll": 2454.418301384929,
+          "k": 1,
+          "aic": 4910.836602769858,
+          "delta_aic": 36.84847849055859
+        },
+        "gamma": {
+          "params": {
+            "shape": 0.765986433186813,
+            "scale_days": 12.724670464907666
+          },
+          "nll": 2434.9940621396495,
+          "k": 2,
+          "aic": 4873.988124279299,
+          "delta_aic": 0.0
+        },
+        "weibull": {
+          "params": {
+            "shape": 0.8582735761312702,
+            "scale_days": 9.063532078302226
+          },
+          "nll": 2439.464983642356,
+          "k": 2,
+          "shape_profile_ci": [
+            0.8100624496414532,
+            0.9078674103110883
+          ],
+          "shape_wald_ci": [
+            0.8093679648420246,
+            0.9071791874205158
+          ],
+          "aic": 4882.929967284712,
+          "delta_aic": 8.94184300541292
+        }
+      },
+      "figure": "reports/figures/l6_waiting_times_declustered.png"
+    },
+    "monthly_counts": {
+      "threshold": 6.0,
+      "months": 240,
+      "mean_per_month": 8.945833333333333,
+      "variance": 12.98031729428173,
+      "dispersion_index_var/mean": 1.450990289067357,
+      "poisson": {
+        "nll": 650.620335954207,
+        "aic": 1303.240671908414,
+        "rate_95ci_wald": [
+          8.567431813963184,
+          9.324234852703482
+        ]
+      },
+      "neg_binomial": {
+        "mu": 8.945839725136018,
+        "size": 20.65199401353085,
+        "nll": 641.787266934008,
+        "aic": 1287.574533868016,
+        "rate_95ci_wald": [
+          8.49283576921136,
+          9.398843681060676
+        ]
+      },
+      "ci_width_ratio_nb/poisson": 1.19715152486355
+    },
+    "weibull_shape_ci_includes_1": false
   }
 }

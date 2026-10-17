@@ -97,3 +97,39 @@ def test_exact_proportion_coverage_matches_simulation():
     sim = ci.coverage(lambda r: r.binomial(50, 0.02), lambda k: ci.wald_proportion(k, 50), 0.02,
                       n_sims=20_000, rng=np.random.default_rng(5))["coverage"]
     assert sim == pytest.approx(exact, abs=0.01)
+
+
+def test_gardner_knopoff_removes_nearby_later_smaller_events_only():
+    import pandas as pd
+
+    from statslab.lessons.l6_earthquakes import decluster
+
+    t0 = pd.Timestamp("2020-01-01", tz="UTC")
+    df = pd.DataFrame({
+        "time": [t0, t0 + pd.Timedelta(days=2), t0 + pd.Timedelta(days=3), t0 + pd.Timedelta(days=2000),
+                 t0 + pd.Timedelta(days=1)],
+        "latitude": [0.0, 0.5, 40.0, 0.0, 0.2], "longitude": [0.0, 0.5, 40.0, 0.0, 0.2],
+        "mag": [7.0, 5.5, 5.5, 5.5, 7.2],  # last row: larger, later -> not an aftershock of the 7.0
+    }).sort_values("time").reset_index(drop=True)
+    keep = decluster(df)
+    # the 7.2 claims the nearby 7.0 (1 day before? no: only later events) -> 7.0 stays; the M5.5 2 days later, nearby,
+    # is an aftershock; the far-away 5.5 and the one 2000 days later stay
+    assert keep.sum() == 4 and not keep[df.time == t0 + pd.Timedelta(days=2)].any()
+
+
+def test_ratio_methods_exact_coverage_and_lopsided_raw_delta():
+    from statslab.lessons.l7_ratio import METHODS, exact_coverage
+
+    raw = exact_coverage(20_000, 0.008, 0.05, METHODS["delta_raw_scale"])
+    log = exact_coverage(20_000, 0.008, 0.05, METHODS["delta_log_scale"])
+    assert raw["coverage"] < 0.93 and raw["miss_low_(efficacy_overstated)"] > 5 * raw["miss_high_(efficacy_understated)"]
+    assert 0.94 < log["coverage"] < 0.98
+
+
+def test_jeffreys_credible_interval_is_a_good_confidence_procedure_and_informative_prior_is_not():
+    from statslab.lessons.l8_bayes import PRIORS, credible, frequentist_coverage
+
+    jeff = lambda k, n: credible(k, n, *PRIORS["jeffreys"])
+    info = lambda k, n: credible(k, n, *PRIORS["informative_5pct"])
+    assert frequentist_coverage(jeff, 50, 0.2)[0] > 0.93
+    assert frequentist_coverage(info, 50, 0.2)[0] < 0.7 and frequentist_coverage(info, 50, 0.05)[0] > 0.95

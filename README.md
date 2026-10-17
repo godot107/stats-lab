@@ -64,16 +64,42 @@ Start with [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb) (execute
 - **Clustering:** 21% of gaps between M6.5+ quakes are under a day, against 12% if quakes arrived at
   random. The Weibull shape is 0.70-0.78 (random arrivals would be 1). Monthly counts vary **3.2×**
   more than a Poisson model allows, so the honest interval on the monthly rate is **1.55×** wider.
+- **Removing aftershocks** (Gardner-Knopoff windows) takes out half the M5+ events. What remains is much closer to
+  random arrivals but not all the way: 13% of gaps under a day vs 10% expected, Weibull shape 0.81-0.91, counts 1.45×
+  more variable than Poisson. The textbook windows don't remove all the clustering in a global M5+ catalog.
+
+### An interval for a ratio: vaccine efficacy
+
+Efficacy = 1 − (risk if vaccinated ÷ risk if not). With 95% efficacy and 20,000 people per arm, the vaccinated arm
+has only about 8 cases, and the method matters (exact coverage):
+
+| Method | Covered | Misses claiming *more* efficacy | Misses claiming *less* |
+|---|---|---|---|
+| Delta method, raw scale | 92.2% | **7.3%** | 0.5% |
+| Delta method, log scale | 96.0% | 0.8% | 3.2% |
+| Conditional exact | 96.8% | 1.4% | 1.8% |
+
+The raw-scale formula systematically overstates large effects. On the published Pfizer/BioNTech counts (8 vs 162
+cases) the log-scale interval gives 90.0-97.6% efficacy, matching the reported 90.3-97.6%.
+
+### Bayesian credible intervals vs confidence intervals
+
+- With the "uninformative" Jeffreys prior, the credible interval works as a confidence interval too: 95.1% average
+  coverage, like Wilson's 95.3%.
+- A prior centred on 5% ("past campaigns ran about 5%") covers 99.7% and is 33% narrower when the true rate is 5%,
+  but only **55.6%** when it is 20%. Judged over rates drawn from that same prior it keeps its 95% and is the
+  narrowest, so which yardstick you use decides the verdict.
+- Only the Bayesian reading allows "84% probability the rate is below 5%" for 1 conversion in 50 visits.
 
 ## Run
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -q                                   # 11 tests
+pytest -q                                   # 14 tests
 PYTHONPATH=src python -m statslab all       # ~3 minutes on CPU; downloads the USGS catalog on first run
 ```
 
 Lessons can also run one at a time: `distributions`, `interpreting`, `building`, `mle`,
-`mle_uncertainty`, `earthquakes`. Results go to `reports/results/*.json` and figures to `reports/figures/`.
+`mle_uncertainty`, `earthquakes`, `ratio`, `bayes`. Results go to `reports/results/*.json` and figures to `reports/figures/`.
 
 Data: [USGS Earthquake Catalog](https://earthquake.usgs.gov/fdsnws/event/1/) (public domain).

@@ -1,0 +1,238 @@
+{
+  "z_vs_t_coverage": {
+    "3": {
+      "z_plugin": 0.813,
+      "t": 0.9513
+    },
+    "5": {
+      "z_plugin": 0.8788,
+      "t": 0.9496
+    },
+    "10": {
+      "z_plugin": 0.9255,
+      "t": 0.9522
+    },
+    "30": {
+      "z_plugin": 0.942,
+      "t": 0.9486
+    },
+    "100": {
+      "z_plugin": 0.9439,
+      "t": 0.9498
+    }
+  },
+  "proportions_exact": {
+    "20": {
+      "wald": {
+        "mean_coverage": 0.8511200308522803,
+        "min_coverage": 0.09538667946355335,
+        "p_at_min": 0.005,
+        "share_of_p_below_93pct": 0.72
+      },
+      "wilson": {
+        "mean_coverage": 0.9532936100051889,
+        "min_coverage": 0.9046104802746177,
+        "p_at_min": 0.005,
+        "share_of_p_below_93pct": 0.08
+      },
+      "clopper_pearson": {
+        "mean_coverage": 0.9765789789803394,
+        "min_coverage": 0.9584108835855603,
+        "p_at_min": 0.495,
+        "share_of_p_below_93pct": 0.0
+      }
+    },
+    "50": {
+      "wald": {
+        "mean_coverage": 0.9048957978227112,
+        "min_coverage": 0.2216819532251286,
+        "p_at_min": 0.005,
+        "share_of_p_below_93pct": 0.4
+      },
+      "wilson": {
+        "mean_coverage": 0.9516537356656022,
+        "min_coverage": 0.9105646869039692,
+        "p_at_min": 0.01,
+        "share_of_p_below_93pct": 0.02
+      },
+      "clopper_pearson": {
+        "mean_coverage": 0.9689560205326662,
+        "min_coverage": 0.9526866720766647,
+        "p_at_min": 0.195,
+        "share_of_p_below_93pct": 0.0
+      }
+    },
+    "100": {
+      "wald": {
+        "mean_coverage": 0.9258545668603817,
+        "min_coverage": 0.3940709642704374,
+        "p_at_min": 0.005,
+        "share_of_p_below_93pct": 0.19
+      },
+      "wilson": {
+        "mean_coverage": 0.9495948312745891,
+        "min_coverage": 0.9101776910086818,
+        "p_at_min": 0.005,
+        "share_of_p_below_93pct": 0.03
+      },
+      "clopper_pearson": {
+        "mean_coverage": 0.9645139252613035,
+        "min_coverage": 0.9542558153895986,
+        "p_at_min": 0.35,
+        "share_of_p_below_93pct": 0.0
+      }
+    },
+    "500": {
+      "wald": {
+        "mean_coverage": 0.9451703288194047,
+        "min_coverage": 0.8714061813922469,
+        "p_at_min": 0.01,
+        "share_of_p_below_93pct": 0.08
+      },
+      "wilson": {
+        "mean_coverage": 0.9504357976890958,
+        "min_coverage": 0.938953667820329,
+        "p_at_min": 0.015,
+        "share_of_p_below_93pct": 0.0
+      },
+      "clopper_pearson": {
+        "mean_coverage": 0.9572030205167933,
+        "min_coverage": 0.9510219252720115,
+        "p_at_min": 0.495,
+        "share_of_p_below_93pct": 0.0
+      }
+    },
+    "figure": "reports/figures/l3_proportion_coverage.png"
+  },
+  "skewed_mean": {
+    "true_mean": 3.080216848918031,
+    "by_n": {
+      "10": {
+        "t": {
+          "coverage": 0.724,
+          "mean_width": 7.167755284379254,
+          "n_sims": 1000
+        },
+        "bootstrap_percentile": {
+          "coverage": 0.672,
+          "mean_width": 5.162480905364264,
+          "n_sims": 1000
+        },
+        "bootstrap_bca": {
+          "coverage": 0.719,
+          "mean_width": 7.017958899546795,
+          "n_sims": 1000
+        },
+        "cox_lognormal_model": {
+          "coverage": 0.904,
+          "mean_width": 29.26944484807879,
+          "n_sims": 1000
+        }
+      },
+      "30": {
+        "t": {
+          "coverage": 0.776,
+          "mean_width": 4.833387126175732,
+          "n_sims": 1000
+        },
+        "bootstrap_percentile": {
+          "coverage": 0.783,
+          "mean_width": 4.0021456209752735,
+          "n_sims": 1000
+        },
+        "bootstrap_bca": {
+          "coverage": 0.826,
+          "mean_width": 4.981417379461693,
+          "n_sims": 1000
+        },
+        "cox_lognormal_model": {
+          "coverage": 0.939,
+          "mean_width": 6.702287753817329,
+          "n_sims": 1000
+        }
+      },
+      "100": {
+        "t": {
+          "coverage": 0.846,
+          "mean_width": 2.809772526493794,
+          "n_sims": 1000
+        },
+        "bootstrap_percentile": {
+          "coverage": 0.858,
+          "mean_width": 2.6309882449641107,
+          "n_sims": 1000
+        },
+        "bootstrap_bca": {
+          "coverage": 0.867,
+          "mean_width": 3.1264601602757933,
+          "n_sims": 1000
+        },
+        "cox_lognormal_model": {
+          "coverage": 0.926,
+          "mean_width": 2.897181507722745,
+          "n_sims": 1000
+        }
+      },
+      "300": {
+        "t": {
+          "coverage": 0.896,
+          "mean_width": 1.762599404695598,
+          "n_sims": 1000
+        },
+        "bootstrap_percentile": {
+          "coverage": 0.877,
+          "mean_width": 1.6644663369272295,
+          "n_sims": 1000
+        },
+        "bootstrap_bca": {
+          "coverage": 0.906,
+          "mean_width": 1.8918277802525463,
+          "n_sims": 1000
+        },
+        "cox_lognormal_model": {
+          "coverage": 0.944,
+          "mean_width": 1.5701075501716009,
+          "n_sims": 1000
+        }
+      }
+    }
+  },
+  "two_groups": {
+    "small_group_noisier": {
+      "pooled": {
+        "coverage": 0.7027,
+        "mean_width": 2.720614231276506,
+        "n_sims": 10000
+      },
+      "welch": {
+        "coverage": 0.9482,
+        "mean_width": 5.57342485653529,
+        "n_sims": 10000
+      }
+    },
+    "small_group_quieter": {
+      "pooled": {
+        "coverage": 0.9988,
+        "mean_width": 5.1206795235510505,
+        "n_sims": 10000
+      },
+      "welch": {
+        "coverage": 0.9454,
+        "mean_width": 2.8325160577987463,
+        "n_sims": 10000
+      }
+    },
+    "equal": {
+      "pooled": {
+        "coverage": 0.9478,
+        "mean_width": 2.261931229064593,
+        "n_sims": 10000
+      },
+      "welch": {
+        "coverage": 0.9519,
+        "mean_width": 2.2673793449744046,
+        "n_sims": 10000
+      }
+    }
+  }
+}

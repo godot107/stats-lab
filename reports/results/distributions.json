@@ -1,0 +1,43 @@
+{
+  "density_is_not_probability": {
+    "uniform_0_0.5_density": 2.0,
+    "uniform_0_0.5_area": 1.0,
+    "normal_sd0.1_peak_density": 3.989422804014327,
+    "normal_sd0.1_area": 1.0000000000000002,
+    "P(|X|<eps) for N(0,1)": {
+      "0.1": 0.07965567455405798,
+      "0.01": 0.007978712629263208,
+      "0.001": 0.0007978844278221252
+    },
+    "2*eps*density(0) for eps=0.001": 0.0007978845608028654
+  },
+  "max_abs_gap_hist_vs_pdf": {
+    "100": 0.17863140795219237,
+    "1000": 0.08804745252298884,
+    "100000": 0.012369364537978322
+  },
+  "cdf_and_quantiles": {
+    "Phi(1.96)": 0.9750021048517796,
+    "quantile_0.975": 1.959963984540054,
+    "P(-1<Z<1)": 0.6826894921370859,
+    "exp_rate0.5_median_formula_ln2/rate": 1.3862943611198906,
+    "exp_rate0.5_sample_median_n500": 1.4204719738863174,
+    "exp_rate0.5_mean": 2.0,
+    "ks_distance_ecdf_vs_cdf_n500": 0.02947564428401589
+  },
+  "pmfs": {
+    "binom_10_0.3_sum": 0.9999999999999994,
+    "binom_10_0.3_P(X=3)": 0.2668279319999998,
+    "poisson_approx_binom1000_0.003_total_variation": 0.0007515391823211387
+  },
+  "skewness_of_mean_lognormal_sigma1.5": {
+    "1": 21.48495966619967,
+    "5": 7.605538940749629,
+    "30": 5.227158936394971,
+    "100": 2.279668664145415
+  },
+  "figures": [
+    "reports/figures/l1_pmf_pdf_cdf.png",
+    "reports/figures/l1_clt.png"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "why_logs": {
+    "product_of_1000_densities": 0.0,
+    "sum_of_1000_log_densities": -1463.267858471665
+  },
+  "surface": {
+    "grid_argmax": {
+      "mu": 10.275,
+      "sigma": 3.5500000000000003
+    },
+    "closed_form": {
+      "mu": 10.277476521358558,
+      "sigma": 3.5473806255951645
+    },
+    "figure": "reports/figures/l4_likelihood.png"
+  },
+  "numerical_vs_closed": {
+    "exponential_rate": {
+      "closed": 2.32689414095814,
+      "numerical": 2.326959547038627
+    },
+    "poisson_mean": {
+      "closed": 4.14,
+      "numerical": 4.139965688496087
+    },
+    "gamma_shape_scale_truth_2_1.5": {
+      "ours": [
+        2.077296308503171,
+        1.437144761782321
+      ],
+      "scipy_fit": [
+        2.0773354145359617,
+        1.4370824141246636
+      ]
+    }
+  },
+  "least_squares_is_mle": {
+    "mle": [
+      1.4040940711127465,
+      0.8059473412888849
+    ],
+    "least_squares": [
+      1.4041299266072065,
+      0.805935309436623
+    ]
+  },
+  "small_sample_bias": {
+    "2": {
+      "E[sigma2_mle]/sigma2": 0.49979160137983564,
+      "theory_(n-1)/n": 0.5,
+      "E[rate_mle]/rate": 1.9830905724919867,
+      "theory_n/(n-1)": 2.0
+    },
+    "5": {
+      "E[sigma2_mle]/sigma2": 0.7979255138457049,
+      "theory_(n-1)/n": 0.8,
+      "E[rate_mle]/rate": 1.2466199008660739,
+      "theory_n/(n-1)": 1.25
+    },
+    "20": {
+      "E[sigma2_mle]/sigma2": 0.9504357674978023,
+      "theory_(n-1)/n": 0.95,
+      "E[rate_mle]/rate": 1.0525104106876222,
+      "theory_n/(n-1)": 1.0526315789473684
+    },
+    "100": {
+      "E[sigma2_mle]/sigma2": 0.9902095012198976,
+      "theory_(n-1)/n": 0.99,
+      "E[rate_mle]/rate": 1.0105718169122586,
+      "theory_n/(n-1)": 1.0101010101010102
+    }
+  },
+  "consistency": {
+    "5": {
+      "sd_of_mle": 0.7681747441175087,
+      "fisher_sd_sqrt(lam/n)": 0.7745966692414834
+    },
+    "20": {
+      "sd_of_mle": 0.3828170110428088,
+      "fisher_sd_sqrt(lam/n)": 0.3872983346207417
+    },
+    "100": {
+      "sd_of_mle": 0.1735592445182624,
+      "fisher_sd_sqrt(lam/n)": 0.17320508075688773
+    },
+    "1000": {
+      "sd_of_mle": 0.05444728847601136,
+      "fisher_sd_sqrt(lam/n)": 0.05477225575051661
+    }
+  },
+  "invariance": {
+    "median_via_invariance_ln2/rate_hat": 1.474708120754747,
+    "true_median": 1.3862943611198906,
+    "sample_median": 1.4556338659493298
+  }
+}

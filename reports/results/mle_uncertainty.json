@@ -1,0 +1,195 @@
+{
+  "exponential_rate_2": {
+    "5": {
+      "wald": {
+        "coverage": 0.9585,
+        "miss_low_(interval_below_truth)": 0.0415,
+        "miss_high_(interval_above_truth)": 0.0,
+        "median_width": 3.7638560686076685
+      },
+      "wald_log_scale": {
+        "coverage": 0.9335,
+        "miss_low_(interval_below_truth)": 0.00625,
+        "miss_high_(interval_above_truth)": 0.06025,
+        "median_width": 4.264669148792565
+      },
+      "profile_likelihood": {
+        "coverage": 0.948,
+        "miss_low_(interval_below_truth)": 0.01675,
+        "miss_high_(interval_above_truth)": 0.03525,
+        "median_width": 3.8446526207392964
+      },
+      "bootstrap_percentile": {
+        "coverage": 0.792,
+        "miss_low_(interval_below_truth)": 0.03075,
+        "miss_high_(interval_above_truth)": 0.17725,
+        "median_width": 4.28384031770283
+      },
+      "exact_chi2": {
+        "coverage": 0.953,
+        "miss_low_(interval_below_truth)": 0.023,
+        "miss_high_(interval_above_truth)": 0.024,
+        "median_width": 3.7006802546133217
+      }
+    },
+    "10": {
+      "wald": {
+        "coverage": 0.953,
+        "miss_low_(interval_below_truth)": 0.0405,
+        "miss_high_(interval_above_truth)": 0.0065,
+        "median_width": 2.542267328082852
+      },
+      "wald_log_scale": {
+        "coverage": 0.9425,
+        "miss_low_(interval_below_truth)": 0.01175,
+        "miss_high_(interval_above_truth)": 0.04575,
+        "median_width": 2.7081893084482145
+      },
+      "profile_likelihood": {
+        "coverage": 0.95075,
+        "miss_low_(interval_below_truth)": 0.019,
+        "miss_high_(interval_above_truth)": 0.03025,
+        "median_width": 2.5694782982045297
+      },
+      "bootstrap_percentile": {
+        "coverage": 0.864,
+        "miss_low_(interval_below_truth)": 0.01925,
+        "miss_high_(interval_above_truth)": 0.11675,
+        "median_width": 2.6422119932771455
+      },
+      "exact_chi2": {
+        "coverage": 0.95425,
+        "miss_low_(interval_below_truth)": 0.02375,
+        "miss_high_(interval_above_truth)": 0.022,
+        "median_width": 2.5204282049063167
+      }
+    },
+    "30": {
+      "wald": {
+        "coverage": 0.951,
+        "miss_low_(interval_below_truth)": 0.034,
+        "miss_high_(interval_above_truth)": 0.015,
+        "median_width": 1.453655551932909
+      },
+      "wald_log_scale": {
+        "coverage": 0.94925,
+        "miss_low_(interval_below_truth)": 0.016,
+        "miss_high_(interval_above_truth)": 0.03475,
+        "median_width": 1.484877881514668
+      },
+      "profile_likelihood": {
+        "coverage": 0.949,
+        "miss_low_(interval_below_truth)": 0.023,
+        "miss_high_(interval_above_truth)": 0.028,
+        "median_width": 1.458831507830459
+      },
+      "bootstrap_percentile": {
+        "coverage": 0.9195,
+        "miss_low_(interval_below_truth)": 0.015,
+        "miss_high_(interval_above_truth)": 0.0655,
+        "median_width": 1.4555693262120863
+      },
+      "exact_chi2": {
+        "coverage": 0.95025,
+        "miss_low_(interval_below_truth)": 0.02575,
+        "miss_high_(interval_above_truth)": 0.024,
+        "median_width": 1.44943302110889
+      }
+    },
+    "100": {
+      "wald": {
+        "coverage": 0.95125,
+        "miss_low_(interval_below_truth)": 0.031,
+        "miss_high_(interval_above_truth)": 0.01775,
+        "median_width": 0.7873057615719049
+      },
+      "wald_log_scale": {
+        "coverage": 0.94825,
+        "miss_low_(interval_below_truth)": 0.01925,
+        "miss_high_(interval_above_truth)": 0.0325,
+        "median_width": 0.7923561233010871
+      },
+      "profile_likelihood": {
+        "coverage": 0.9505,
+        "miss_low_(interval_below_truth)": 0.023,
+        "miss_high_(interval_above_truth)": 0.0265,
+        "median_width": 0.7881461412203723
+      },
+      "bootstrap_percentile": {
+        "coverage": 0.9385,
+        "miss_low_(interval_below_truth)": 0.0175,
+        "miss_high_(interval_above_truth)": 0.044,
+        "median_width": 0.7839204485102933
+      },
+      "exact_chi2": {
+        "coverage": 0.94825,
+        "miss_low_(interval_below_truth)": 0.027,
+        "miss_high_(interval_above_truth)": 0.02475,
+        "median_width": 0.7866163906362942
+      }
+    }
+  },
+  "poisson_mean": {
+    "lambda=0.3,n=10": {
+      "wald": {
+        "coverage": 0.80475,
+        "miss_low_(interval_below_truth)": 0.192,
+        "miss_high_(interval_above_truth)": 0.00325,
+        "median_width": 0.678951440445703
+      },
+      "profile_likelihood": {
+        "coverage": 0.91275,
+        "miss_low_(interval_below_truth)": 0.0485,
+        "miss_high_(interval_above_truth)": 0.03875,
+        "median_width": 0.7033221329969336
+      },
+      "exact_garwood": {
+        "coverage": 0.985,
+        "miss_low_(interval_below_truth)": 0.0,
+        "miss_high_(interval_above_truth)": 0.015,
+        "median_width": 0.8148600946846721
+      }
+    },
+    "lambda=1.0,n=10": {
+      "wald": {
+        "coverage": 0.9295,
+        "miss_low_(interval_below_truth)": 0.0635,
+        "miss_high_(interval_above_truth)": 0.007,
+        "median_width": 1.2395900646091231
+      },
+      "profile_likelihood": {
+        "coverage": 0.9495,
+        "miss_low_(interval_below_truth)": 0.0275,
+        "miss_high_(interval_above_truth)": 0.023,
+        "median_width": 1.2528579250890184
+      },
+      "exact_garwood": {
+        "coverage": 0.9795,
+        "miss_low_(interval_below_truth)": 0.0085,
+        "miss_high_(interval_above_truth)": 0.012,
+        "median_width": 1.3594967345885345
+      }
+    },
+    "lambda=5.0,n=10": {
+      "wald": {
+        "coverage": 0.94575,
+        "miss_low_(interval_below_truth)": 0.03425,
+        "miss_high_(interval_above_truth)": 0.02,
+        "median_width": 2.7718076486993564
+      },
+      "profile_likelihood": {
+        "coverage": 0.951,
+        "miss_low_(interval_below_truth)": 0.025,
+        "miss_high_(interval_above_truth)": 0.024,
+        "median_width": 2.777726839972563
+      },
+      "exact_garwood": {
+        "coverage": 0.951,
+        "miss_low_(interval_below_truth)": 0.025,
+        "miss_high_(interval_above_truth)": 0.024,
+        "median_width": 2.8807802926874952
+      }
+    }
+  },
+  "figure": "reports/figures/l5_profile_vs_wald.png"
+}

@@ -1,0 +1,54 @@
+{
+  "forest": {
+    "covered_of_100": 95,
+    "figure": "reports/figures/l2_forest.png"
+  },
+  "long_run_coverage": {
+    "5": {
+      "coverage": 0.945,
+      "mean_width": 35.046295891818666,
+      "n_sims": 10000
+    },
+    "30": {
+      "coverage": 0.9512,
+      "mean_width": 11.07524649186513,
+      "n_sims": 10000
+    },
+    "200": {
+      "coverage": 0.9477,
+      "mean_width": 4.178369879252941,
+      "n_sims": 10000
+    }
+  },
+  "myth_95pct_of_data": {
+    "mean_fraction_of_observations_inside_CI": 0.2884666666666667,
+    "prediction_interval_note": "a 95% *prediction* interval (mean +/- t*s*sqrt(1+1/n)) is what covers 95% of new values"
+  },
+  "myth_replication": {
+    "P(replication mean inside original 95% CI)": 0.8433
+  },
+  "myth_overlap": {
+    "shift": 10.0,
+    "P(p<0.05)": 0.7167,
+    "share_of_significant_results_with_overlapping_CIs": 0.4588391237616855
+  },
+  "myth_this_interval": {
+    "overall_coverage": 0.9509,
+    "coverage_narrowest_10pct": 0.89,
+    "coverage_widest_10pct": 0.985
+  },
+  "width": {
+    "width_by_n_at_95pct_sigma_known": {
+      "10": 21.46070717911994,
+      "40": 9.594465464786511,
+      "160": 4.6841148019138075,
+      "640": 2.32864203316405
+    },
+    "width_by_level_at_n30_sigma_known": {
+      "0.8": 7.183017912983336,
+      "0.9": 9.306502004990755,
+      "0.95": 11.202184102742997,
+      "0.99": 15.097347366296521
+    }
+  }
+}
